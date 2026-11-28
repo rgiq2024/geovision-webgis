@@ -1,0 +1,10 @@
+{
+  "name": "geovision-ais-relay",
+  "private": true,
+  "type": "module",
+  "description": "Relay that connects GeoVision (browser) to AISStream.io without exposing the API key.",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

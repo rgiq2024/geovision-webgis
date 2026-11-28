@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoVision — What's new (2.7–2.9)</title>
+<meta name="description" content="GeoVision release notes: Railway tab, new look, OpenAerialMap, full-resolution indices, field data collection, QR codes and annotation tools. Created by Rahul Gawai, Geospatial Analyst.">
+<meta name="theme-color" content="#071528">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --night: #071528; --night-2: #0d2440; --night-line: #1b3658; --signal: #1f7ae0; --sky: #5cb8ff; --paper: #eef3f8; --card: #ffffff; --ink: #102236; --ink-2: #5a6b7f; --line: #d6e0ea; --soft: #e5eef8;
+  --display: 'Sora', 'Segoe UI', system-ui, sans-serif; --body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --paper: #050e1b; --card: #0a1a2e; --ink: #e6eef7; --ink-2: #93a8c0; --line: #1b3658; --soft: #10305a; color-scheme: dark; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: var(--signal); } @media (prefers-color-scheme: dark) { a { color: var(--sky); } }
+h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+code, kbd { font-family: var(--mono); font-size: .86em; background: var(--soft); padding: 1px 6px; border-radius: 6px; }
+/* header */
+.top { position: sticky; top: 0; z-index: 10; height: 60px; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: var(--night); color: #fff; border-bottom: 1px solid var(--night-line); }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 18px var(--display); color: #fff; text-decoration: none; }
+.brand svg { color: var(--sky); }
+.top nav { display: flex; gap: 4px; margin-left: auto; }
+.top nav a { color: #d9e6f4; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 15px; }
+.top nav a:hover { background: var(--night-2); color: #fff; }
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--night); color: #fff; }
+.hero-img { position: absolute; inset: 0 0 0 40%; background: center / cover no-repeat; opacity: .95; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,21,40,.98) 0%, rgba(7,21,40,.9) 40%, rgba(7,21,40,.2) 85%); }
+.hero-in { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 72px 24px 64px; }
+.kicker { display: inline-block; font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--sky); border: 1px solid #3c5b80; border-radius: 999px; padding: 6px 12px; }
+.hero h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 700; margin: 18px 0 10px; max-width: 760px; }
+.hero .sub { font-size: clamp(19px, 2.1vw, 24px); color: var(--sky); font-weight: 500; margin: 0 0 8px; max-width: 700px; }
+.hero p { color: #c6d6e8; max-width: 640px; margin: 0 0 22px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 22px; border-radius: 999px; border: 1px solid #3c5b80; color: #fff; text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--signal); border-color: var(--signal); }
+.btn:hover { filter: brightness(1.1); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.caps { display: flex; flex-wrap: wrap; gap: 14px 22px; list-style: none; padding: 0; margin: 30px 0 0; }
+.caps li { display: flex; align-items: center; gap: 9px; color: #d9e6f4; font-size: 15px; }
+.caps span { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #3c5b80; display: grid; place-items: center; color: var(--sky); font: 700 13px var(--display); }
+/* layout */
+main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 80px; }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: -34px 0 40px; position: relative; z-index: 2; }
+.toc a { display: block; background: var(--card); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 0 var(--line), 0 12px 32px -18px rgba(7,21,40,.45); border-top: 3px solid var(--signal); }
+.toc a:hover { box-shadow: 0 0 0 2px var(--signal), 0 12px 32px -18px rgba(7,21,40,.45); }
+.toc b { display: block; font: 600 16px var(--display); margin: 4px 0 2px; }
+.toc small { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.toc .v { font: 600 12px var(--display); letter-spacing: .08em; color: var(--signal); }
+section.release { margin: 56px 0 0; }
+.rel-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 12px; margin-bottom: 22px; }
+.rel-head .ver { font: 700 13px var(--display); color: #fff; background: var(--signal); padding: 5px 12px; border-radius: 999px; letter-spacing: .04em; }
+.rel-head h2 { font-size: clamp(24px, 3vw, 32px); }
+.rel-head p { margin: 0; color: var(--ink-2); flex-basis: 100%; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: center; margin: 0 0 40px; }
+.feature.flip > figure { order: -1; }
+.feature h3 { font-size: 22px; margin: 0 0 8px; }
+.feature .where { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+.feature ul { padding-left: 20px; margin: 10px 0 0; } .feature li { margin: 5px 0; }
+figure { margin: 0; background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -22px rgba(7,21,40,.55); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14px; color: var(--ink-2); padding: 10px 14px; border-top: 1px solid var(--line); }
+figure.phone { max-width: 300px; justify-self: center; border-radius: 28px; border: 8px solid #0b1317; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.steps li { counter-increment: s; position: relative; background: var(--card); border-radius: 14px; padding: 16px 18px 16px 58px; box-shadow: 0 1px 0 var(--line), 0 12px 32px -22px rgba(7,21,40,.4); }
+.steps li::before { content: counter(s); position: absolute; left: 18px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--signal); color: #fff; font: 600 13px/26px var(--display); text-align: center; }
+.steps b { font-family: var(--display); font-weight: 600; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.card { background: var(--card); border-radius: 14px; padding: 18px 20px; box-shadow: 0 1px 0 var(--line), 0 12px 32px -22px rgba(7,21,40,.4); }
+.card h4 { font-size: 16px; margin: 0 0 6px; }
+.card p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.card code { white-space: nowrap; }
+.note { border-left: 3px solid var(--signal); background: var(--soft); border-radius: 8px; padding: 12px 16px; margin: 18px 0 0; font-size: 15.5px; }
+footer { background: var(--night); color: #8fa6c2; font-size: 14px; }
+footer div { max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer b { color: #fff; }
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 16px; } .feature.flip > figure { order: 0; }
+  .hero-img { inset: 0; opacity: .35; }
+  .hero-in { padding: 48px 20px 56px; } main { padding: 8px 16px 60px; } .top { padding: 0 16px; }
+}
+@media print { .top, .hero-img { display: none; } .hero { background: #fff; color: var(--ink); } .hero::after { display: none; } .hero p, .caps li { color: var(--ink); } figure, .card, .steps li { box-shadow: none; border: 1px solid var(--line); } section.release { break-before: page; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h20M16 6c3.4 3.2 3.4 16.8 0 20M16 6c-3.4 3.2-3.4 16.8 0 20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="7" r="3.2" fill="#ffb454"/></svg>GeoVision</a>
+  <nav aria-label="Sections"><a href="#v210">2.10 Ships</a><a href="#v29">2.9 Railway</a><a href="#v28">2.8 Look &amp; imagery</a><a href="#v27">2.7 Field data</a><a href="#html">HTML editions</a><a href="#update">Update</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-img" style="background-image:url(__IMG_hero__)" role="img" aria-label="Indian rail network with trains"></div>
+  <div class="hero-in">
+    <span class="kicker">GeoVision __VERSION__ · What's new</span>
+    <h1>Railways, open aerial imagery and field data — in your browser</h1>
+    <p class="sub">Interactive GIS, Remote Sensing &amp; Spatial Analysis Platform</p>
+    <p>Three releases at a glance: what is new, where to find it and how to use it. Created by Rahul Gawai, Geospatial Analyst.</p>
+    <div class="cta"><a class="btn primary" href="#v29">See what's new</a><a class="btn" href="#html">Single-file HTML editions</a></div>
+    <ul class="caps"><li><span>RL</span>Railway tab</li><li><span>OA</span>OpenAerialMap</li><li><span>NV</span>Full-res indices</li><li><span>FD</span>Field data</li><li><span>QR</span>QR codes</li><li><span>AI</span>Annotation</li></ul>
+  </div>
+</section>
+
+<main>
+  <div class="toc">
+    <a href="#v29"><span class="v">VERSION 2.9</span><b>Railway tab</b><small>14,484 Indian trains moving by timetable, station boards, exports.</small></a>
+    <a href="#v28"><span class="v">VERSION 2.8</span><b>New look · OpenAerialMap · full resolution</b><small>Night &amp; signal design, drone imagery, NDVI at native pixels.</small></a>
+    <a href="#v27"><span class="v">VERSION 2.7</span><b>Field data · QR · annotation</b><small>Mobile forms with live map, QR everywhere, circles &amp; polygons.</small></a>
+  </div>
+
+  <section class="release" id="v210">
+    <div class="rel-head"><span class="ver">2.10</span><h2>Ships — live AIS and vessel movement playback</h2><p>Left panel → <b>Ships</b>, <i>Data → Ships — AIS</i>, or the ship button on the toolbar.</p></div>
+    <div class="grid3">
+      <div class="card"><h4>Baltic live</h4><p>Every vessel around Finland from Fintraffic's open AIS (Digitraffic, CC BY 4.0, no key) — snapshot plus a live stream.</p></div>
+      <div class="card"><h4>Global live</h4><p>Worldwide AIS from AISStream.io through your own small relay (<code>tools/ais-relay</code>) that keeps your free key secret.</p></div>
+      <div class="card"><h4>File playback</h4><p>AIS CSV (NOAA MarineCadastre, Danish Maritime Authority), NMEA logs and GeoJSON become tracks you can play, speed up and scrub. A clearly labelled simulated demo works offline.</p></div>
+    </div>
+    <p class="note">Arrows rotate with heading and are coloured by ship type; trails, 15-minute predicted paths, vessel cards (flag, IMO, status, speed, destination, ETA, size), filters, statistics, recordings and exports to layers. AIS is what ships broadcast — not for navigation.</p>
+  </section>
+
+  <section class="release" id="v29">
+    <div class="rel-head"><span class="ver">2.9</span><h2>Railway tab — Indian trains moving by timetable</h2><p>Left panel → <b>Rail</b>, <i>Data → Railway</i>, or the train button on the toolbar.</p></div>
+    <div class="feature">
+      <div>
+        <h3>Every train, on its real route, on time</h3>
+        <p class="where">14,484 trains · 8,639 stations · weekly timetable</p>
+        <p>Trains run each section at its timetabled speed and wait at stations for the halt time. The clock shows India Standard Time: play, pause, fast-forward up to 3 hours per second, drag through the week, or press <b>Now</b> to follow the real clock.</p>
+        <ul>
+          <li>Rail network coloured and sized by <b>trains per week</b>.</li>
+          <li>Colours by type: Rajdhani, Shatabdi, Vande Bharat, Superfast, Express, Special.</li>
+          <li>Type filters, region jumps, search by number, name or station code.</li>
+        </ul>
+      </div>
+      <figure><img src="__IMG_rail__" alt="All-India rail network with moving trains in GeoVision" loading="lazy"><figcaption>The national network by traffic, with trains running at the selected time.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div>
+        <h3>Train card and station board</h3>
+        <p>Click a train for its route, distance, journey time, running days, live progress, next stop and speed, and the full timetable. <b>Follow train</b> keeps it in view; export the timetable as CSV or the route as a layer. Click a station for its next departures and arrivals.</p>
+        <ul><li>Network statistics: busiest stations, fastest and longest trains.</li><li>Network, stations, running trains and routes become normal GeoVision layers for analysis, dashboards, layouts and stories.</li></ul>
+      </div>
+      <figure><img src="__IMG_railtrain__" alt="Train card with timetable and highlighted route" loading="lazy"><figcaption>12431 Rajdhani: travelled part solid, remaining part dashed, stops marked.</figcaption></figure>
+    </div>
+    <p class="note">Timetable and route data: <a href="https://sonakshimehrotra.github.io/Rail-Route-Rendering/">Rail Route Rendering</a> by Sonakshi Mehrotra. Positions are scheduled, not live GPS; route lines are generalised to about 1 km.</p>
+  </section>
+
+  <section class="release" id="v28">
+    <div class="rel-head"><span class="ver">2.8</span><h2>New look, OpenAerialMap and full-resolution indices</h2><p>A calmer, clearer interface plus open drone imagery and analysis at the image's own pixel size.</p></div>
+    <div class="feature">
+      <div>
+        <h3>Night &amp; signal design</h3>
+        <p>Night-navy header and status bar, signal-blue actions, Sora headings with Source Sans 3 text, pill buttons and menus, white cards on a paper background, and <b>numbered workflow steps</b> in tool panels. The welcome screen is a hero with quick actions; dark theme and phone layout match.</p>
+      </div>
+      <figure><img src="__IMG_welcome__" alt="GeoVision welcome screen" loading="lazy"><figcaption>Welcome hero with capabilities and quick-start cards.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div>
+        <h3>OpenAerialMap — open drone &amp; aerial imagery</h3>
+        <p class="where">Imagery → OpenAerialMap, or the tab in the Earth Observation Explorer</p>
+        <ul>
+          <li>Search by map view, AOI or worldwide; filter drone / aircraft / satellite, date and pixel size; sort newest or sharpest.</li>
+          <li><b>Add to map</b> as tiles — works with compare, clip, detection, layouts and stories.</li>
+          <li><b>Pixels / indices</b> reads the original GeoTIFF at full resolution.</li>
+          <li>RGB vegetation indices for drone photos: GLI, VARI, NGRDI, ExG, RGBVI.</li>
+        </ul>
+      </div>
+      <figure><img src="__IMG_oam__" alt="OpenAerialMap search panel" loading="lazy"><figcaption>Numbered steps: area, filters, search — with footprints on the map.</figcaption></figure>
+    </div>
+    <div class="feature">
+      <div>
+        <h3>NDVI and every index keep the original resolution</h3>
+        <p>Indices, change detection and land surface temperature are computed on the image's <b>native pixels</b> (10 m Sentinel-2, 30 m Landsat, centimetres for drone images) — or on <b>exactly the same grid as the image already on the map</b>. Only areas larger than the pixel limit are reduced, and every result says so: “Original resolution ✓” or “Reduced ×2 → 20 m”.</p>
+        <p class="where">Limit: Tools → Appearance &amp; performance → Raster detail (4–64 megapixels, default 16).</p>
+      </div>
+      <figure><img src="__IMG_ndvi__" alt="NDVI result with statistics and resolution note" loading="lazy"><figcaption>The result states its pixel size; statistics, classes and histogram follow.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="release" id="v27">
+    <div class="rel-head"><span class="ver">2.7</span><h2>Field data collection, QR codes and better annotation</h2><p>Design a mobile form, share it as a link or QR code, and watch records arrive on the map.</p></div>
+    <div class="feature">
+      <div>
+        <h3>Mobile data collector you design in GeoVision</h3>
+        <p class="where">Data → Field data collection</p>
+        <ul>
+          <li>15 question types, required answers, show-if conditions, 7 templates and a live phone preview.</li>
+          <li>Points, lines or areas from GPS or by tapping the map; photos.</li>
+          <li>Works offline on the phone and sends queued records when back online.</li>
+          <li>Records go to your Google Sheet (photos to Drive) or a webhook; the <b>live map</b> shows them within seconds.</li>
+        </ul>
+      </div>
+      <figure><img src="__IMG_designer__" alt="Form designer with phone preview" loading="lazy"><figcaption>Form designer: questions on the left, the real phone app on the right.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div>
+        <h3>Live records and phone app</h3>
+        <p>Start the live map to poll your sheet; new records pulse on the map, with a feed and counts. Without internet service, collectors export GeoJSON / CSV and you import the files — duplicates are skipped.</p>
+        <p class="note">Phones need your <b>published</b> site address (GitHub Pages) — they cannot open links that point to your own computer.</p>
+      </div>
+      <figure><img src="__IMG_live__" alt="Live data tab with records feed" loading="lazy"><figcaption>Live data: records, collectors and the latest submissions.</figcaption></figure>
+    </div>
+    <div class="feature">
+      <div>
+        <h3>QR codes for maps, stories, reports and dashboards</h3>
+        <p><i>Map → Share map view</i> creates a link that reopens the same place, zoom and basemap, with a QR code (PNG / SVG), colours, centre logo and a printable poster. QR elements are also in Layout, Report, Dashboard, Story, and <i>Tools → QR code generator</i>.</p>
+      </div>
+      <figure><img src="__IMG_share__" alt="Share map view dialog with QR code" loading="lazy"><figcaption>Share dialog with QR, link copy and poster.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div>
+        <h3>Annotation: circles, polygons and faster editing</h3>
+        <p>In the AI training studio: <kbd>C</kbd> circles, <kbd>P</kbd> polygons, drag or insert corners, arrow-key nudge, <kbd>Ctrl D</kbd> duplicate, <kbd>Z</kbd> zoom to shape, brightness / contrast, hide a class. Export YOLO-seg, COCO segmentation and GeoJSON outlines.</p>
+      </div>
+      <figure><img src="__IMG_annot__" alt="Annotation studio with circle and polygon" loading="lazy"><figcaption>Circle and polygon annotations with class list and shape info.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="release" id="html">
+    <div class="rel-head"><span class="ver">HTML</span><h2>Single-file HTML editions</h2><p>Open by double-click — no web server, no installation. An internet connection is still needed for maps, imagery and the code libraries.</p></div>
+    <div class="grid3">
+      <div class="card"><h4>GeoVision.html</h4><p>The complete app in one file (≈ 9 MB) with demo data, the Railway timetable and the phone-form preview built in. Projects and settings are kept in the browser.</p></div>
+      <div class="card"><h4>GeoVision-Railway.html</h4><p>The Railway map on its own (≈ 8 MB): trains, station boards, statistics; “→ layer” buttons save GeoJSON files. Dark / light / satellite basemaps.</p></div>
+      <div class="card"><h4>GeoVision-whats-new.html</h4><p>This page — release notes with screenshots, printable.</p></div>
+    </div>
+    <p class="note">Single-file limits: the built-in aircraft / ship detector model (11 MB) is not inside — enter your published site address once (Map → Share map view) so it loads from there, or import an ONNX model in Imagery → AI models. Field-form links and QR codes must point to the published site. To rebuild after changes: <code>cd tools &amp;&amp; npm install &amp;&amp; node build-html.mjs</code>.</p>
+  </section>
+
+  <section class="release" id="update">
+    <div class="rel-head"><span class="ver">GitHub</span><h2>Update your published site</h2><p>Replace the files in your GitHub Pages repository with this version.</p></div>
+    <ol class="steps">
+      <li><b>Unzip</b> geovision-webgis.zip on your computer.</li>
+      <li>On github.com open your repository → <b>Add file → Upload files</b>, drag in all files and folders (keep the folder structure; <code>index.html</code> stays at the top level) and commit.</li>
+      <li>Wait about a minute — GitHub Pages redeploys automatically. Hard-refresh the site (<kbd>Ctrl Shift R</kbd>).</li>
+      <li>Optional: also upload <code>dist/</code> so the single-file editions can be downloaded from your site.</li>
+    </ol>
+  </section>
+</main>
+<footer><div><span><b>GeoVision __VERSION__</b> · Interactive GIS, Remote Sensing &amp; Spatial Analysis Platform</span><span>Created by <b>Rahul Gawai</b>, Geospatial Analyst</span></div></footer>
+</body>
+</html>

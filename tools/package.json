@@ -1,0 +1,8 @@
+{
+  "name": "geovision-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build the single-file HTML editions of GeoVision (dist/GeoVision.html, dist/GeoVision-Railway.html).",
+  "scripts": { "build-html": "node build-html.mjs" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

@@ -1,0 +1,4 @@
+{
+  "_comment": "Models deployed with this site. Add entries with AI models -> Deploy to site. The built-in yolo11n-obb model is always available.",
+  "models": []
+}
