@@ -1718,3 +1718,55 @@ details.help { background: var(--panel); border-radius: var(--radius); box-shado
 .tabs { grid-auto-columns: minmax(0, 1fr); padding: 8px 5px 6px; gap: 1px; }
 .tab { min-width: 0; padding: 7px 0; font-size: 10px; letter-spacing: -.01em; overflow: hidden; }
 .tab > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- political map (v2.11) */
+.pol-hero { background: radial-gradient(120% 90% at 100% 0%, #3a1d5e 0%, var(--night) 64%); }
+.pol-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--night-line); border-radius: 999px; padding: 3px; }
+.pol-levels button { border: 0; background: transparent; color: #b9c9dc; font: 600 11px/1.15 var(--display); padding: 6px 4px; border-radius: 999px; cursor: pointer; }
+.pol-levels button.on { background: var(--signal); color: #fff; }
+.pol-levels button:hover:not(.on) { color: #fff; }
+.pol-al b span { font-variant-numeric: tabular-nums; }
+.pol-who { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 2px; }
+.pol-who > small { color: var(--ink-2); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.pol-who > b { font: 600 16px/1.2 var(--display); }
+.pol-res { color: var(--ink-2); font-weight: 500; }
+.pol-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.pol-cands td:first-child { position: relative; }
+.pol-bar { display: block; height: 3px; border-radius: 999px; margin-top: 3px; opacity: .85; }
+.pol-segs { max-height: 230px; overflow: auto; }
+.pol-segs li small { overflow: hidden; text-overflow: ellipsis; }
+.pol-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 4px 0 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.pol-stack span { min-width: 2px; }
+.pol-legend .rail-chip { font-size: 11.5px; padding: 3px 9px; }
+.pol-ramp { display: grid; grid-template-columns: 1fr; gap: 3px; }
+.pol-ramp > div { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-2); }
+.pol-ramp i { width: 22px; height: 11px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.hint.warn { color: #9a5b00; background: #fff6e0; border-radius: 8px; padding: 6px 8px; }
+.pol-notes ul { padding-left: 16px; margin: 8px 0 0; display: grid; gap: 6px; color: var(--ink-2); }
+.pol-notes a { color: var(--accent); }
+.pol-popup .maplibregl-popup-content { line-height: 1.45; }
+.pol-map-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+/* dashboard */
+.pol-dash { position: fixed; inset: 0; z-index: 150; display: flex; flex-direction: column; background: var(--bg); animation: pop .14s ease-out; }
+.pol-dhead { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--night); color: #fff; flex-wrap: wrap; }
+.pol-dhead > div:first-child { display: flex; flex-direction: column; margin-right: auto; }
+.pol-dhead b { font: 600 16px/1.2 var(--display); }
+.pol-dhead small { color: #9fb3cb; }
+.pol-dhead select { max-width: 220px; border-radius: 999px !important; background: var(--night-2) !important; color: #fff !important; border: 1px solid var(--night-line) !important; }
+.pol-dhead .icon-btn { color: #fff; }
+.pol-dtabs { display: flex; gap: 3px; background: rgba(255,255,255,.07); border: 1px solid var(--night-line); border-radius: 999px; padding: 3px; }
+.pol-dtabs button { border: 0; background: transparent; color: #b9c9dc; font: 600 12.5px/1 var(--display); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.pol-dtabs button.on { background: var(--signal); color: #fff; }
+.pol-dgrid { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; padding: 16px; align-content: start; }
+.pol-dcard { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 12px 14px; min-width: 0; }
+.pol-dcard.wide { grid-column: 1 / -1; }
+.pol-dcard h4 { margin: 0 0 8px; font: 600 13.5px/1.25 var(--display); }
+.pol-dcard .rail-tt td small { display: block; }
+.pol-dcard .rail-tt tbody tr { cursor: pointer; }
+.pol-chart { width: 100%; }
+.pol-tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pol-tiles > div { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow-card); padding: 12px 14px; border-top: 4px solid var(--c, var(--signal)); display: flex; flex-direction: column; }
+.pol-tiles b { font: 600 22px/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.pol-tiles small { color: var(--ink-2); }
+.pol-dnote { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 700px) { .pol-dgrid { grid-template-columns: 1fr; padding: 10px; } }

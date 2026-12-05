@@ -4,7 +4,7 @@
 export const APP = {
   name: 'GeoVision',
   subtitle: 'Interactive GIS, Remote Sensing & Spatial Analysis Platform',
-  version: '2.10.0',
+  version: '2.11.0',
   creator: 'Rahul Gawai',
   creatorTitle: 'Geospatial Analyst',
   initialView: { center: [20, 20], zoom: 1.8 },

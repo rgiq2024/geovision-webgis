@@ -91,7 +91,7 @@ const ICON = {
   chart: I('<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7" rx=".8"/><rect x="10.5" y="6" width="3" height="12" rx=".8"/><rect x="15.5" y="13" width="3" height="5" rx=".8"/>'),
   network: I('<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2"/><path d="M6.7 7l3.6 2M17.3 7l-3.6 2M12 12v4"/>'),
   geofence: I('<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><path d="M3 21h18" stroke-dasharray="2 2"/><circle cx="12" cy="10" r="2.3"/>'),
-  detect: I(P.detect), story: I(P.story), compare: I(P.compare), timeline: I(P.timeline), georef: I(P.georef), toolbox: I(P.gear2), phone: I(P.phone), qr: I(P.qr), train: I(P.train), ship: I(P.ship),
+  detect: I(P.detect), story: I(P.story), compare: I(P.compare), timeline: I(P.timeline), georef: I(P.georef), toolbox: I(P.gear2), phone: I(P.phone), qr: I(P.qr), train: I(P.train), vote: I(P.vote), ship: I(P.ship),
   report: I('<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5M8.5 17v-3M12 17v-6M15.5 17v-4"/>'),
 };
 
@@ -245,6 +245,8 @@ function registerAll() {
   C('Data', 'collect', 'collect', 'Field data collection — mobile forms, QR, live map…', () => import('./collect.js').then((m) => m.openCollect()), { keywords: 'survey form mobile data collector field app gps photo qr code link real time live collect questionnaire kobo survey123 fieldmaps' });
   C('Data', 'collect', 'collect-live', 'Live field data (collected records)…', () => import('./collect.js').then((m) => m.openCollect({ tab: 'live' })), { keywords: 'live real time records submissions collected' });
   C('Data', 'rail', 'ais', 'Ships — AIS live & playback…', () => import('./ais.js').then((m) => m.openAIS()), { keywords: 'ais ship ships vessel vessels marine maritime boat tanker cargo ferry mmsi imo port harbour tracking live movement digitraffic aisstream nmea marinecadastre' });
+  C('Data', 'rail', 'politics', 'Political map — Lok Sabha, assembly, MPs & MLAs…', () => import('./politics.js').then((m) => m.openPolitics()), { keywords: 'politics political election elections india lok sabha vidhan sabha assembly parliament parliamentary constituency constituencies mp mla party bjp congress nda india alliance vote votes turnout margin delimitation panchayat ward municipal results map' });
+  C('Data', 'rail', 'politics-dashboard', 'Election dashboard — seats, vote share, charts…', () => import('./politics.js').then((m) => m.openPoliticsDashboard()), { keywords: 'election dashboard seats vote share hemicycle parliament chart graph lok sabha assembly sankey' });
   C('Data', 'rail', 'railway', 'Railway — Indian trains moving by timetable…', () => import('./railway.js').then((m) => m.openRailway()), { keywords: 'railway train trains rail india indian railways timetable schedule station route rajdhani shatabdi vande bharat animation live' });
   C('Map', 'share', 'share-map', 'Share map view — link & QR code…', shareMap, { keywords: 'share link qr code url map view phone' });
   C('Tools', 'share', 'qr-code', 'QR code generator (any link or text)…', () => shareDialog({ title: 'QR code generator', url: 'https://', name: 'qr', editable: true }), { keywords: 'qr code generator barcode link url' });
@@ -325,6 +327,7 @@ function toolbar() {
       T('network', 'Network analysis', 'network', () => openNetwork()),
       T('geofence', 'Geofencing', 'geofence', () => openGeofence()),
       T('ais', 'Ships — AIS live & playback', 'ship', () => import('./ais.js').then((m) => m.openAIS()), { short: 'Ships' }),
+      T('politics', 'Political map — constituencies, MPs, MLAs, results', 'vote', () => import('./politics.js').then((m) => m.openPolitics()), { short: 'Politics' }),
       T('railway', 'Railway — trains moving by timetable', 'train', () => import('./railway.js').then((m) => m.openRailway()), { short: 'Rail' }),
       T('collect', 'Field data collection (mobile forms, QR, live map)', 'phone', () => import('./collect.js').then((m) => m.openCollect()), { short: 'Collect' }),
     ] },
@@ -351,6 +354,7 @@ function keyboard() {
     const typing = /input|textarea|select/i.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
     const mod = e.ctrlKey || e.metaKey;
     const k = e.key.toLowerCase();
+    if (document.querySelector('.trn-shell')) return; // the AI training studio owns the keyboard while open
     if (mod && k === 'k') { e.preventDefault(); openPalette(); return; }
     if (e.key === 'F1') { e.preventDefault(); openHelp(); return; }
     if (mod && k === 's') { e.preventDefault(); saveProjectDialog(); return; }

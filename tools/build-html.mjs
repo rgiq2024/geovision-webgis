@@ -56,7 +56,7 @@ async function bundle(entry, plugins = []) {
   let html = read('index.html');
   html = html.replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${read('css/style.css')}\n</style>`);
   const tail = [
-    embed([...demo, 'models/models.json', 'data/railway/india-trains.json']),
+    embed([...demo, 'models/models.json', 'data/railway/india-trains.json', ...fs.readdirSync(path.join(ROOT, 'data/politics')).filter((f) => f.endsWith('.json')).map((f) => `data/politics/${f}`)]),
     SHIM,
     `<script>window.GV_COLLECT_SRCDOC = ${safeScript(JSON.stringify(collectHtml))};</script>`,
     `<script type="module">\n${safeScript(main)}\n</script>`,

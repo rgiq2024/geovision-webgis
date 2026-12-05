@@ -88,7 +88,7 @@ footer b { color: #fff; }
 <body>
 <header class="top">
   <a class="brand" href="#"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16h20M16 6c3.4 3.2 3.4 16.8 0 20M16 6c-3.4 3.2-3.4 16.8 0 20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="7" r="3.2" fill="#ffb454"/></svg>GeoVision</a>
-  <nav aria-label="Sections"><a href="#v210">2.10 Ships</a><a href="#v29">2.9 Railway</a><a href="#v28">2.8 Look &amp; imagery</a><a href="#v27">2.7 Field data</a><a href="#html">HTML editions</a><a href="#update">Update</a></nav>
+  <nav aria-label="Sections"><a href="#v211">2.11 Political map</a><a href="#v210">2.10 Ships</a><a href="#v29">2.9 Railway</a><a href="#v28">2.8 Look &amp; imagery</a><a href="#v27">2.7 Field data</a><a href="#html">HTML editions</a><a href="#update">Update</a></nav>
 </header>
 
 <section class="hero">
@@ -110,6 +110,15 @@ footer b { color: #fff; }
     <a href="#v27"><span class="v">VERSION 2.7</span><b>Field data · QR · annotation</b><small>Mobile forms with live map, QR everywhere, circles &amp; polygons.</small></a>
   </div>
 
+  <section class="release" id="v211">
+    <div class="rel-head"><span class="ver">2.11</span><h2>Political map of India — constituencies, MPs, MLAs and results</h2><p>Left panel → <b>Politics</b>, <i>Data → Political map</i>, or the ballot-box button on the toolbar.</p></div>
+    <div class="grid3">
+      <div class="card"><h4>Every level</h4><p>Official India outline (Survey of India), states &amp; UTs, 543 Lok Sabha and ~4,100 assembly constituencies, districts — and your own panchayat or ward maps with “Local bodies”.</p></div>
+      <div class="card"><h4>Results &amp; members</h4><p>Lok Sabha 2024 with all candidates, NDA / INDIA alliances; the latest assembly election of every state with bye-elections, so each seat shows its sitting MLA. MP → assembly segments → MLA in one click.</p></div>
+      <div class="card"><h4>Compare &amp; dashboard</h4><p>Swipe between any two political maps; a full-screen dashboard with the House hemicycle, seats and vote share, margins, closest contests, turnout, women MLAs and a Sankey of assembly vs Lok Sabha winners. Delimitation table per state.</p></div>
+    </div>
+    <p class="note">Themes: party, alliance, margin, turnout, party vote share, NOTA, SC / ST seats, women, age, election year, assembly-segment lead. Every view exports to a styled layer or CSV. Sources: ECI results, Indian Assembly Election Map dataset, DataMeet maps — see <code>data/politics/README.md</code> for licences and limitations (Assam 2023 delimitation, a few urban seats without polygons).</p>
+  </section>
   <section class="release" id="v210">
     <div class="rel-head"><span class="ver">2.10</span><h2>Ships — live AIS and vessel movement playback</h2><p>Left panel → <b>Ships</b>, <i>Data → Ships — AIS</i>, or the ship button on the toolbar.</p></div>
     <div class="grid3">

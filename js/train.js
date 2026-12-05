@@ -588,7 +588,7 @@ function drawSide() {
       h('div', { class: 'row wrap' },
         btn('Pre-annotate this image', () => runTask('AI pre-annotation', async () => { const n = await preAnnotate([item()].filter(Boolean), T.conf ?? 0.25); changed(); paint(); toast(`${n} suggestion(s).`, 'ok'); }), 'btn tiny primary', { disabled: !it }),
         btn('… all “to do” images', () => runTask('AI pre-annotation', async () => { const todo = T.ds.items.filter((x) => statusOf(x) === 'todo'); if (!todo.length) throw new Error('No “to do” images.'); const n = await preAnnotate(todo, T.conf ?? 0.25); changed(); paint(); toast(`${n} suggestions on ${todo.length} images.`, 'ok'); }), 'btn tiny'),
-        btn('Change model…', openModels, 'btn tiny')),
+        btn('Change model…', () => { closeStudio(); openModels(); }, 'btn tiny')),
       field('Min. confidence', num(T.conf ?? 0.25, { min: 0.05, max: 0.95, step: 0.05, onchange: (e) => { T.conf = +e.target.value || 0.25; } }))));
   const inp = T.ui.side.querySelector('input[placeholder^="New class"]');
   void inp;
@@ -756,6 +756,7 @@ function bindCanvas(cv) {
     if (it && T.ui) T.ui.cursor.textContent = `${Math.round(ix)}, ${Math.round(iy)} px`;
     if (!drag) { if (T.draft?.kind === 'rbox' && T.draft.stage === 2) { T.draft.p3 = [ix, iy]; } if (T.tool !== 'select' || T.draft) paint(); return; }
     if (drag.mode === 'draft' && T.draft?.kind === 'circle') { T.draft.x1 = ix; T.draft.y1 = iy; paint(); return; }
+    if (/move|rotate|corner|radius|vertex/.test(drag.mode)) drag.moved = true;
     if (drag.mode === 'pan') { T.view.x = drag.vx + sx - drag.sx; T.view.y = drag.vy + sy - drag.sy; }
     else if (drag.mode === 'draft') { T.draft.x1 = ix; T.draft.y1 = iy; }
     else if (drag.mode === 'rbox1') { T.draft.p2 = [ix, iy]; }
@@ -784,7 +785,7 @@ function bindCanvas(cv) {
       T.draft = null;
     } else if (drag?.mode === 'rbox1' && T.draft) {
       if (Math.hypot(T.draft.p2[0] - T.draft.p1[0], T.draft.p2[1] - T.draft.p1[1]) > 3) T.draft.stage = 2; else T.draft = null;
-    } else if (drag && /move|rotate|corner|radius|vertex/.test(drag.mode)) { delete drag.a.sug; delete drag.a.conf; changed(); }
+    } else if (drag && /move|rotate|corner|radius|vertex/.test(drag.mode) && drag.moved) { delete drag.a.sug; delete drag.a.conf; changed(); } // a plain click only selects; editing a suggestion accepts it
     drag = null;
     paint();
   });
@@ -914,7 +915,7 @@ export async function openTraining(opts = {}) {
         ['Start a new dataset…', async () => { if (!(await confirmBox('New dataset', 'Discard the current dataset (export it first if you need it)?'))) return; T.ds = blankDS(); T.cls = T.ds.classes[0].name; nameInp.value = T.ds.name; changed(); openItem(0); }, 'menu-item danger'],
       ]), 'btn small'),
       btn('Evaluate model…', () => evaluateDialog(), 'btn small'),
-      btn('AI models…', openModels, 'btn small'),
+      btn('AI models…', () => { closeStudio(); openModels(); }, 'btn small', { title: 'Close the studio and open the model manager (import, evaluate, deploy)' }),
       btn('⇩ Training kit', () => exportDialog(true), 'btn small primary trn-kit'),
       h('button', { class: 'icon-btn', 'aria-label': 'Close training studio', onclick: closeStudio }, '✕')),
     h('div', { class: 'trn-body' },

@@ -126,6 +126,7 @@ export const P = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',
   ship: '<path d="M3 17c2 1.6 4 1.6 6 0 2 1.6 4 1.6 6 0 2 1.6 4 1.6 6 0"/><path d="M5 14l1.5-5h11L19 14"/><path d="M9 9V5h5l1 4"/><path d="M12 3v2"/>',
+  vote: '<path d="M4 20h16"/><path d="M6 20V10h12v10"/><path d="M9 10V5.5l3-2 3 2V10"/><path d="M9 14h6M9 17h6"/>',
   train: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 16l-3 5M15 16l3 5M8 19h8"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/>',
   drone: '<rect x="9" y="10" width="6" height="4" rx="1.2"/><path d="M9 11L6 8M15 11l3-3M9 13l-3 3M15 13l3 3"/><circle cx="5" cy="7" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/>',
   phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9 7h6M9 10h6M9 13h4"/>',
@@ -136,7 +137,7 @@ export const P = {
 };
 
 const BY_ID = {
-  'detect-sar': 'sar', collect: 'phone', oam: 'drone', railway: 'train', ais: 'ship', 'collect-live': 'live', 'share-map': 'qr', 'qr-code': 'qr', 'story-qr': 'qr', 'help-center': 'book', tour: 'play', 'print-guide': 'print', training: 'tag', 'ai-models': 'model3d', favourites: 'star', 'clip-imagery': 'clip', 'clip-raster-cmd': 'clip',
+  'detect-sar': 'sar', collect: 'phone', oam: 'drone', railway: 'train', ais: 'ship', politics: 'vote', 'politics-dashboard': 'chart', 'collect-live': 'live', 'share-map': 'qr', 'qr-code': 'qr', 'story-qr': 'qr', 'help-center': 'book', tour: 'play', 'print-guide': 'print', training: 'tag', 'ai-models': 'model3d', favourites: 'star', 'clip-imagery': 'clip', 'clip-raster-cmd': 'clip',
   'tool-fishnet': 'grid', 'tool-graticule': 'crs', 'tool-split-attr': 'explode', 'tool-extract-raster': 'target', 'tool-clip-raster': 'clip', 'tool-vertices': 'point', 'tool-dedupe': 'filter',
   detect: 'detect', 'detect-change': 'detect', 'eo-wayback': 'timeline', 'eo-opendata': 'sar', '3d-model': 'model3d',
   'story-builder': 'story', 'story-new': 'story', 'story-preview': 'play', 'story-publish': 'export',

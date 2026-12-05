@@ -11,6 +11,7 @@ import { loadGeoJSONUrl, exportDialog, importDialog, addServiceDialog } from './
 import { renderBookmarks, renderHistory } from './project.js';
 import { render3DTab } from './threed.js';
 import { railTab } from './railway.js';
+import { politicsTab } from './politics.js';
 import { aisTab } from './ais.js';
 import { openProperties } from './props.js';
 import { openAttributeTable } from './attr.js';
@@ -193,6 +194,7 @@ export function initPanels() {
   registerTab('layers', 'Layers', layersTab, I('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'));
   registerTab('catalog', 'Catalog', catalogTab, I('<path d="M4 5h6v14H4zM14 5h6v14h-6z"/><path d="M6 9h2M16 9h2"/>'));
   registerTab('railway', 'Rail', railTab, I('<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 16l-3 5M15 16l3 5M8 19h8"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/>'));
+  registerTab('politics', 'Politics', politicsTab, I('<path d="M4 20h16"/><path d="M6 20V10h12v10"/><path d="M9 10V5.5l3-2 3 2V10"/><path d="M9 14h6M9 17h6"/>'));
   registerTab('ais', 'Ships', aisTab, I('<path d="M3 17c2 1.6 4 1.6 6 0 2 1.6 4 1.6 6 0 2 1.6 4 1.6 6 0"/><path d="M5 14l1.5-5h11L19 14"/><path d="M9 9V5h5l1 4"/><path d="M12 3v2"/>'));
   registerTab('3d', '3D', render3DTab, I('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'));
   registerTab('bookmarks', 'Places', renderBookmarks, I('<path d="M6 3h12v18l-6-4-6 4z"/>'));

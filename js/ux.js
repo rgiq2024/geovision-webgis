@@ -60,6 +60,7 @@ export function openAppearance() {
 const TILES = [
   ['stac-search', 'Explore satellite imagery', 'Search Sentinel-2 & Landsat, load scenes, compute indices', 'sat'],
   ['ais', 'Ships moving — live AIS', 'Live Baltic traffic, global feed via your relay, AIS file playback', 'ship'],
+  ['politics', 'Political map of India', '543 Lok Sabha & 4,100 assembly seats, MPs, MLAs, results, compare & dashboard', 'vote'],
   ['railway', 'Indian Railways, live by timetable', '14,484 trains moving on the map, station boards, routes, traffic network', 'train'],
   ['oam', 'Open drone & aerial imagery', 'OpenAerialMap (HOT): 2–20 cm images → map, compare, detect, RGB indices', 'drone'],
   ['story-builder', 'Create a story map', 'Narrative + maps + media, published as one web page', 'story'],
@@ -113,7 +114,7 @@ export function openWelcome() {
 let dockEl = null;
 const DOCK = [
   ['story-builder', 'Story builder', 'story'], ['compare', 'Compare', 'compare'], ['timeline', 'Imagery timeline', 'timeline'],
-  ['georef', 'Georeference', 'georef'], ['detect', 'Object detection', 'detect'], ['training', 'AI training studio', 'tag'], ['collect', 'Field data collection', 'phone'], ['railway', 'Railway', 'train'], ['ais', 'Ships (AIS)', 'ship'], ['clip-imagery', 'Clip / mask imagery', 'clip'], ['sep'], ['measure-line', 'Measure', 'ruler'], ['terrain3d', '3D terrain (3)', 'cube'],
+  ['georef', 'Georeference', 'georef'], ['detect', 'Object detection', 'detect'], ['training', 'AI training studio', 'tag'], ['collect', 'Field data collection', 'phone'], ['politics', 'Political map', 'vote'], ['railway', 'Railway', 'train'], ['ais', 'Ships (AIS)', 'ship'], ['clip-imagery', 'Clip / mask imagery', 'clip'], ['sep'], ['measure-line', 'Measure', 'ruler'], ['terrain3d', '3D terrain (3)', 'cube'],
   ['map-image', 'Screenshot', 'camera'], ['basemap-manager', 'Basemaps', 'basemaps'], ['autosave', 'Autosave & history', 'autosave'],
 ];
 function buildDock() {
